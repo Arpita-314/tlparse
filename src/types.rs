@@ -954,6 +954,7 @@ pub struct SymbolicShapeSpecializationContext {
     pub symbol: String,
     pub sources: Vec<String>,
     pub value: String,
+    pub has_torch_dispatch: bool,
     pub user_stack_html: String,
     pub stack_html: String,
 }

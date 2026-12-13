@@ -1,0 +1,3 @@
+V0101 00:01:00.000000 100 torch/test.py:1] {"symbolic_shape_specialization":{"symbol":"s0","value":"16","stack":[{"filename":0,"line":7,"name":"__torch_dispatch__","uninterned_filename":"subclass.py"}]},"frame_id":0,"frame_compile_id":0,"attempt":0}
+V0101 00:01:00.000001 100 torch/test.py:1] {"symbolic_shape_specialization":{"symbol":"s1","value":"32","stack":[{"filename":0,"line":8,"name":"guard","uninterned_filename":"ordinary.py"}]},"frame_id":0,"frame_compile_id":0,"attempt":0}
+V0101 00:01:00.000002 100 torch/test.py:1] {"compilation_metrics":{},"frame_id":0,"frame_compile_id":0,"attempt":0}

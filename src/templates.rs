@@ -360,7 +360,10 @@ pub static TEMPLATE_COMPILATION_METRICS: &str = r#"
         <td>{{ for source in spec.sources }}{source}<br>{{ endfor }}</td>
         <td>{spec.value}</td>
         <td>{spec.user_stack_html | format_unescaped}</td>
-        <td>{spec.stack_html | format_unescaped}</td>
+        <td>
+            {{ if spec.has_torch_dispatch }}<strong>Tensor subclass dispatch</strong>{{ endif }}
+            {spec.stack_html | format_unescaped}
+        </td>
     </tr>
     {{ endfor }}
     </table>

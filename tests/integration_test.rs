@@ -3376,3 +3376,27 @@ fn test_subgraph_name_grouping() {
         "index should contain partitioned_bw_subgraph_1_0 group header"
     );
 }
+
+#[test]
+fn test_symbolic_shape_specialization_dispatch_indicator() {
+    let path = PathBuf::from("tests/inputs/symbolic_shape_dispatch.log");
+    let config = ParseConfig {
+        strict: true,
+        ..Default::default()
+    };
+    let output = tlparse::parse_path(&path, &config).unwrap();
+    let (_, html) = output
+        .iter()
+        .find(|(path, _)| path.to_string_lossy().contains("compilation_metrics"))
+        .expect("metrics output");
+    let dispatch_row = html
+        .split("</tr>")
+        .find(|row| row.contains("<td>s0</td>"))
+        .unwrap();
+    let ordinary_row = html
+        .split("</tr>")
+        .find(|row| row.contains("<td>s1</td>"))
+        .unwrap();
+    assert!(dispatch_row.contains("Tensor subclass dispatch"));
+    assert!(!ordinary_row.contains("Tensor subclass dispatch"));
+}

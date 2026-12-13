@@ -488,6 +488,9 @@ impl StructuredLogParser for CompilationMetricsParser<'_> {
                         symbol: spec.symbol.unwrap_or("".to_string()),
                         sources: spec.sources.unwrap_or_default(),
                         value: spec.value.unwrap_or("".to_string()),
+                        has_torch_dispatch: stack
+                            .iter()
+                            .any(|frame| frame.name == "__torch_dispatch__"),
                         user_stack_html: format_stack_cached(
                             &mut stack_cache,
                             &user_stack,
