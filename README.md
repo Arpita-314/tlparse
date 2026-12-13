@@ -46,6 +46,18 @@ impl StructuredLogParser for MyCustomParser {
 }
 ```
 
+## Identifying subgraphs from a custom backend
+
+Within a compile ID, tlparse groups consecutive artifacts with the same
+`subgraph_name` when the trace producer supplies that field. Use the
+**Subgraph Name** headings in the report to distinguish repeated compiler
+invocations recorded under the same compile ID.
+
+If you control the structured trace producer, set `subgraph_name` on
+the relevant entries. For example, emit one name for the forward
+subgraph and another for the backward subgraph. Logs without this
+metadata remain readable, with their files listed in the same compile ID.
+
 ## How to release
 
 1. Make a release commit by updating Cargo.toml and then running cargo update
