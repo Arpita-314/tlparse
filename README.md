@@ -18,6 +18,28 @@ You can also specify a log filename:
 tlparse /tmp/my_traced_log_dir/dedicated_log_torch_trace_ro2i1hvn.log -o tl_out/
 ```
 
+## Reading recompilation reasons
+
+Open the `recompile_reasons` artifact for a recompilation in the report. Each
+line names an **earlier compiled entry** and a guard the **current
+invocation** failed for that entry.
+
+```python
+import torch
+
+@torch.compile(backend="eager")
+def f(x, flag):
+    return x + 1 if flag else x - 1
+
+f(torch.ones(2), True)
+f(torch.ones(2), False)
+```
+
+With tracing enabled as above, the second call produces a line like
+`0/0: flag == True`. The current call has `flag=False`, so it cannot reuse
+frame 0's first compiled entry. Multiple entries can share a guard. The
+list changes as the cache and the current inputs change.
+
 ## Adding custom parsers
 You can extend tlparse with custom parsers which take existing structured log data and output any file. To do so, first implement StructuredLogParser with your own trait:
 
